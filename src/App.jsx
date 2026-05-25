@@ -8,8 +8,8 @@ export default function App() {
 
   async function getWeather(){
     try{
-    let apiKey='b1563a37fbd6af0636f5d20567cc0bed'
-    let response = await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+   const apikey = import.meta.env.VITE_API_KEY
+    let response = await axios.get( `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apikey}&units=metric`)
       console.log(response.data)
       setWeather(response.data)
       // setCity('')
